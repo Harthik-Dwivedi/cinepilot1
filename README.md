@@ -58,8 +58,8 @@ The schema has 40+ tables covering movies, series, theaters, showtimes, seats, b
 1. Clone the repository and install dependencies:
 
    ```bash
-   git clone https://github.com/<your-username>/cinepilot.git
-   cd cinepilot
+   git clone https://github.com/Harthik-Dwivedi/cinepilot1.git
+   cd cinepilot1
    npm install
    ```
 

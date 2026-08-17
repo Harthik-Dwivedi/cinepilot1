@@ -1,11 +1,30 @@
 {
   "name": "cinepilot",
   "version": "1.0.0",
-  "description": "A web application for planning and managing movie shows, theaters, and bookings",
+  "description": "Full-stack movie ticket booking system with seat-level reservations, showtime scheduling and real-time chat.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mysql",
+    "socket-io",
+    "ejs",
+    "booking-system",
+    "ticket-booking",
+    "full-stack"
+  ],
+  "author": "Harthik Dwivedi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Harthik-Dwivedi/cinepilot1.git"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "dependencies": {
     "axios": "^1.9.0",
