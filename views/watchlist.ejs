@@ -1,0 +1,126 @@
+<h1 class="mb-4">My Watchlist</h1>
+
+<% if ((movies && movies.length === 0) && (series && series.length === 0)) { %>
+  <div class="alert alert-info text-center">
+    <p>Your watchlist is empty. Add some movies or series!</p>
+    <a href="/movies" class="btn btn-primary mt-2">Browse Movies</a>
+  </div>
+<% } else { %>
+
+  <section class="my-movie-watchlist-section mb-5">
+    <h2 class="mb-4">My Movie Watchlist</h2>
+    <% if (movies && movies.length > 0) { %>
+      <div class="row" id="moviesWatchlist">
+        <% movies.forEach(movie => { %>
+          <div class="col-md-6 col-lg-4 mb-4 movie-item">
+            <div class="card h-100 movie-card netflix-movie-card position-relative" style="width:220px;height:330px;min-width:220px;min-height:330px;max-width:220px;max-height:330px;overflow:hidden;">
+              <% if (movie.image_url) { %>
+                <img src="<%= movie.image_url %>" class="card-img-top" alt="<%= movie.title %> poster" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;z-index:1;">
+                <div class="movie-gradient-overlay" style="position:absolute;left:0;right:0;bottom:0;top:0;background:linear-gradient(180deg,rgba(0,0,0,0.05)40%,rgba(0,0,0,0.85)100%);z-index:2;"></div>
+                <div class="movie-card-info" style="position:absolute;left:0;right:0;bottom:0;z-index:3;padding:22px 18px 18px 18px;color:#fff;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none;">
+                  <h5 class="movie-title mb-1"><%= movie.title %></h5>
+                   <% if (movie.genres && movie.genres.length > 0) { %>
+                    <span class="badge bg-primary movie-genre"><%= movie.genres.join(', ') %></span>
+                   <% } %>
+                  <% if (movie.imdb_rating) { %>
+                    <span class="badge bg-warning text-dark ms-2"><i class="fas fa-star"></i> <%= movie.imdb_rating %></span>
+                  <% } %>
+                  <a href="/movies/<%= movie.movie_id %>" class="btn btn-sm btn-accent mt-2" style="pointer-events:auto;">View Details</a>
+                   <!-- Remove Movie Watchlist button -->
+                  <button class="btn btn-sm btn-outline-danger mt-2 remove-watchlist-btn" data-movie-id="<%= movie.movie_id %>" style="pointer-events:auto;">
+                      <i class="fas fa-times"></i> Remove
+                  </button>
+                </div>
+              <% } else { %>
+                <div class="movie-img-placeholder" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.8em;font-weight:700;border-radius:18px;background:#222;color:#fff;z-index:1;position:absolute;top:0;left:0;">
+                  <span><%= movie.title.charAt(0) %></span>
+                </div>
+              <% } %>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <p>You haven't added any movies to your watchlist yet.</p>
+    <% } %>
+  </section>
+
+  <section class="my-series-watchlist-section mb-5">
+    <h2 class="mb-4">My Series Watchlist</h2>
+    <% if (series && series.length > 0) { %>
+      <div class="row" id="seriesWatchlist">
+        <% series.forEach(item => { %>
+          <div class="col-md-6 col-lg-4 mb-4 movie-item"> <!-- Reusing movie-item class for consistent card sizing/grid -->
+            <div class="card h-100 movie-card netflix-movie-card position-relative" style="width:220px;height:330px;min-width:220px;min-height:330px;max-width:220px;max-height:330px;overflow:hidden;">
+              <% if (item.image_url) { %>
+                <img src="<%= item.image_url %>" alt="<%= item.title %> poster" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;z-index:1;">
+                <div class="movie-gradient-overlay" style="position:absolute;left:0;right:0;bottom:0;top:0;background:linear-gradient(180deg,rgba(0,0,0,0.05)40%,rgba(0,0,0,0.85)100%);z-index:2;"></div>
+                <div class="movie-card-info" style="position:absolute;left:0;right:0;bottom:0;z-index:3;padding:22px 18px 18px 18px;color:#fff;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none;">
+                  <h5 class="movie-title mb-1"><%= item.title %></h5>
+                  <% if (item.genre) { %>
+                    <span class="badge bg-primary movie-genre"><%= item.genre %></span>
+                  <% } %>
+                  <% if (item.imdb_rating) { %>
+                    <span class="badge bg-warning text-dark ms-2"><i class="fas fa-star"></i> <%= item.imdb_rating %></span>
+                  <% } %>
+                  <% if (item.status) { %>
+                    <span class="badge bg-secondary text-dark ms-2"><%= item.status %></span>
+                  <% } %>
+                  <% if (item.first_air_date) { %>
+                      <span class="badge bg-info text-dark ms-2">First Air: <%= new Date(item.first_air_date).getFullYear() %></span>
+                  <% } %>
+                  <a href="/series/<%= item.series_id %>" class="btn btn-sm btn-accent mt-2" style="pointer-events:auto;">View Details</a>
+                   <!-- Remove Series Watchlist button -->
+                  <button class="btn btn-sm btn-outline-danger mt-2 remove-series-watchlist-btn" data-series-id="<%= item.series_id %>" style="pointer-events:auto;">
+                      <i class="fas fa-times"></i> Remove
+                  </button>
+                </div>
+              <% } else { %>
+                <div class="movie-img-placeholder" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.8em;font-weight:700;border-radius:18px;background:#222;color:#fff;z-index:1;position:absolute;top:0;left:0;">
+                  <span><%= item.title.charAt(0) %></span>
+                </div>
+              <% } %>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <p>You haven't added any series to your watchlist yet.</p>
+    <% } %>
+  </section>
+
+<% } %>
+
+<script>
+document.querySelectorAll('.remove-watchlist-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const movieId = this.dataset.movieId;
+        fetch('/watchlist/remove', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ movieId })
+        }).then(res => res.json()).then(data => {
+            if (data.success) {
+                this.closest('.col-md-6.movie-item').remove();
+            }
+        });
+    });
+});
+
+document.querySelectorAll('.remove-series-watchlist-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const seriesId = this.dataset.seriesId;
+        fetch('/watchlist/series/remove', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ seriesId })
+        }).then(res => res.json()).then(data => {
+            if (data.success) {
+                this.closest('.col-md-6.movie-item').remove();
+            }
+        });
+    });
+});
+</script> 

@@ -1,0 +1,165 @@
+<%- include('partials/header') %>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4">Movie of the Day</h2>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card featured-movie-card">
+                <div class="card-body">
+                    <div id="movieOfDayContent">
+                        <div class="text-center">
+                            <div class="spinner-border" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Upcoming Featured Movies</h5>
+                </div>
+                <div class="card-body">
+                    <div id="upcomingMovies">
+                        <div class="text-center">
+                            <div class="spinner-border" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Fetch today's movie
+    fetch('/api/movie-of-day/today')
+        .then(response => response.json())
+        .then(movie => {
+            const movieContent = document.getElementById('movieOfDayContent');
+            movieContent.innerHTML = `
+                <div class="row">
+                    <div class="col-md-4">
+                        <img src="${movie.image_url}" class="img-fluid rounded" alt="${movie.title}">
+                    </div>
+                    <div class="col-md-8">
+                        <h3>${movie.title}</h3>
+                        <p class="text-muted">${movie.reason}</p>
+                        <p>${movie.description}</p>
+                        <div class="movie-details">
+                            <p><strong>Genre:</strong> ${movie.genre}</p>
+                            <p><strong>Duration:</strong> ${movie.duration_minutes} minutes</p>
+                            <p><strong>Rating:</strong> ${movie.rating}</p>
+                            <p><strong>IMDB Rating:</strong> ${movie.imdb_rating}/10</p>
+                        </div>
+                        <div class="mt-3">
+                            <a href="/movies/${movie.movie_id}" class="btn btn-primary">View Details</a>
+                            <button class="btn btn-outline-primary ms-2" onclick="addToWatchlist(${movie.movie_id})">
+                                Add to Watchlist
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            document.getElementById('movieOfDayContent').innerHTML = `
+                <div class="alert alert-danger">
+                    Error loading movie of the day. Please try again later.
+                </div>
+            `;
+        });
+
+    // Fetch upcoming movies
+    fetch('/api/movie-of-day/upcoming')
+        .then(response => response.json())
+        .then(movies => {
+            const upcomingContent = document.getElementById('upcomingMovies');
+            if (movies.length === 0) {
+                upcomingContent.innerHTML = '<p>No upcoming featured movies scheduled.</p>';
+                return;
+            }
+
+            const moviesList = movies.map(movie => `
+                <div class="upcoming-movie mb-3">
+                    <div class="d-flex">
+                        <img src="${movie.image_url}" class="upcoming-movie-poster" alt="${movie.title}">
+                        <div class="ms-3">
+                            <h6>${movie.title}</h6>
+                            <small class="text-muted">${new Date(movie.featured_date).toLocaleDateString()}</small>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            upcomingContent.innerHTML = moviesList;
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            document.getElementById('upcomingMovies').innerHTML = `
+                <div class="alert alert-danger">
+                    Error loading upcoming movies. Please try again later.
+                </div>
+            `;
+        });
+});
+
+function addToWatchlist(movieId) {
+    fetch('/api/watchlist/add', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ movieId })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Added to watchlist!');
+        } else {
+            alert('Error adding to watchlist: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error adding to watchlist. Please try again.');
+    });
+}
+</script>
+
+<style>
+.featured-movie-card {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.upcoming-movie-poster {
+    width: 60px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.upcoming-movie {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.upcoming-movie:last-child {
+    border-bottom: none;
+}
+</style>
+
+<%- include('partials/footer') %> 

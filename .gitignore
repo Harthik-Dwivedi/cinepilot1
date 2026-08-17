@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets  -- never commit this
+.env
+
+# Backups and local notes
+*.bak
+FEATURE_REPORT.md
+HOW_TO_RUN.md
+
+# User-uploaded content
+public/uploads/profile_pictures/*
+!public/uploads/profile_pictures/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

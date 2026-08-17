@@ -1,0 +1,1378 @@
+/* Modern Theme System */
+:root {
+  --primary-color: #6c5ce7;
+  --secondary-color: #a29bfe;
+  --accent-color: #fd79a8;
+  --background-light: #ffffff;
+  --background-dark: #1a1a1a;
+  --text-light: #2d3436;
+  --text-dark: #dfe6e9;
+  --card-bg-light: #ffffff;
+  --card-bg-dark: #2d2d2d;
+  --transition-speed: 0.3s;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --background: var(--background-dark);
+  --text-color: var(--text-dark);
+  --card-bg: var(--card-bg-dark);
+}
+
+/* Light Theme */
+[data-theme="light"] {
+  --background: var(--background-light);
+  --text-color: var(--text-light);
+  --card-bg: var(--card-bg-light);
+}
+
+/* Global Styles */
+body {
+  background-color: var(--background);
+  color: var(--text-color);
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* Modern Card Design */
+.movie-card {
+  background: var(--card-bg);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform var(--transition-speed);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Skeleton Loading */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Modern Navigation */
+.navbar {
+  backdrop-filter: blur(10px);
+  background-color: rgba(0, 0, 0, 0.8) !important;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Button Styles */
+.btn-primary {
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  border: none;
+  transition: transform var(--transition-speed);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+}
+
+/* Form Elements */
+.form-control {
+  border-radius: 10px;
+  border: 2px solid transparent;
+  transition: all var(--transition-speed);
+}
+
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(108, 92, 231, 0.25);
+}
+
+/* Movie Grid */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+
+/* Floating Chat Card */
+#floating-chat-card {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--primary-color);
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition-speed);
+  box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+  z-index: 1000;
+}
+
+#floating-chat-card:hover {
+  transform: scale(1.1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 4px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .movie-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+  }
+  
+  #floating-chat-card {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* Accent color: Midnight Blue */
+:root {
+  --accent-main: #1A2E44; /* Darker Navy */
+  --accent-light: #465F7A; /* Slightly lighter accent */
+}
+
+body {
+  font-family: 'Poppins', 'Roboto', Arial, sans-serif;
+  background: url('/img/cinema-background.jpg') no-repeat center center fixed, linear-gradient(135deg, #0A1F3D 0%, #1A2E44 50%, #2A3F5D 100%);
+  background-size: cover;
+  min-height: 100vh;
+  color: #E0E6ED; /* Light text color for contrast */
+  backdrop-filter: blur(0px) brightness(0.85); /* Slightly darker filter */
+  transition: all 0.3s ease;
+  line-height: 1.6; /* Slightly increased line height for readability on dark background */
+}
+
+body.light-mode {
+  background: linear-gradient(135deg, #e0e6ed 0%, var(--accent-light) 100%);
+  color: #222;
+}
+
+body.dark-mode {
+  background: linear-gradient(135deg, #0A1F3D 0%, #1A2E44 50%, #2A3F5D 100%);
+  color: #E0E6ED !important;
+}
+
+.card, .table {
+  background: rgba(255,255,255,0.95) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+  transition: all 0.3s ease;
+}
+
+body.dark-mode .card,
+body.dark-mode .table {
+  background: rgba(10, 20, 30, 0.95) !important; /* Darker background */
+  color: #E0E6ED !important;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.navbar, .footer, .table-dark {
+  background: rgba(10, 20, 30, 0.98) !important; /* Darker background */
+  box-shadow: 0 2px 16px 0 var(--accent-main); /* Use new accent color for shadow */
+  transition: all 0.3s ease;
+}
+
+body.dark-mode .navbar,
+body.dark-mode .footer {
+  background: rgba(10, 20, 30, 0.98) !important; /* Darker background */
+}
+
+.navbar-brand, .navbar-nav .nav-link, .navbar-nav .dropdown-item {
+  color: #BFD7EA !important; /* Lighter blue for visibility */
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.navbar-nav .nav-link.active, .navbar-nav .nav-link:hover {
+  color: var(--accent-light) !important; /* Use new light accent */
+  text-shadow: 0 0 8px var(--accent-light); /* Use new light accent for shadow */
+}
+
+.hero-section {
+  max-width: 900px;
+  margin: 2.5rem auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(120deg, #1A2E44 0%, #2A3F5D 100%);
+  box-shadow: 0 8px 32px 0 #0A1F3D;
+}
+
+.hero-content {
+  padding: 70px 20px 60px 20px;
+  color: #fff;
+  text-shadow: 0 4px 24px #0A1F3D;
+  background: rgba(10, 20, 30, 0.55); /* Darker background */
+  border-radius: 20px;
+}
+
+.hero-content h1 {
+  font-size: 3.2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #BFD7EA 0%, #8FAADC 100%); /* Lighter gradient for heading */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-content .btn-primary, .btn-primary {
+  background: linear-gradient(90deg, #465F7A 0%, #5C7E9A 100%); /* Use new accents */
+  border: none;
+  color: #fff;
+  padding: 0.8rem 2.2rem;
+  border-radius: 30px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  box-shadow: 0 2px 16px 0 var(--accent-main); /* Use new accent for shadow */
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.hero-content .btn-primary:hover, .btn-primary:hover {
+  background: linear-gradient(90deg, #5C7E9A 0%, #465F7A 100%); /* Use new accents */
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 24px 0 var(--accent-light); /* Use new accent for shadow */
+}
+
+.home-main-row {
+  max-width: 1300px;
+  margin: 0 auto 3rem auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  align-items: flex-start;
+}
+
+.home-chat-sidebar {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+@media (max-width: 991px) {
+  .home-main-row {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .home-chat-sidebar {
+    max-width: 100%;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+}
+
+.featured-movies-section {
+  max-width: 950px;
+  margin: 0 auto 2rem auto;
+  padding: 2rem 0 1rem 0;
+  background: transparent;
+}
+
+.featured-movies-title {
+  text-align: left;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: #BFD7EA; /* Lighter blue for visibility */
+  letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+  .featured-movies-section .d-flex {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 1rem;
+  }
+}
+
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  justify-items: center;
+  align-items: stretch;
+  margin: 0 auto;
+}
+
+@media (max-width: 1200px) {
+  .movies-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .movies-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .movies-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.netflix-movie-card {
+  position: relative;
+  background: #0A1F3D; /* Darker background */
+  border: none;
+  box-shadow: 0 8px 32px 0 #000a, 0 2px 16px 0 var(--accent-main); /* Use new accent */
+  color: #fff;
+  overflow: hidden;
+  min-height: 340px;
+}
+
+.movie-gradient-overlay {
+  position: absolute;
+  left: 0; right: 0; bottom: 0; top: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.95) 100%);
+  z-index: 2;
+}
+
+.movie-card-info {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 3;
+  padding: 1.2rem 1rem 1.3rem 1rem;
+  text-align: left;
+  color: #fff;
+  width: 100%;
+  background: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.movie-title {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #fff; /* Keep white for visibility */
+  margin-bottom: 0.3rem;
+  text-shadow: 0 2px 8px #000a;
+}
+
+.movie-genre {
+  background: #465F7A; /* Use new accent */
+  color: #fff;
+  font-size: 0.92em;
+  margin-right: 0.5em;
+  border-radius: 12px;
+  padding: 0.2em 0.7em;
+  font-weight: 600;
+  box-shadow: 0 1px 4px #465F7A44; /* Use new accent */
+}
+
+.btn-accent {
+  background: linear-gradient(90deg, #465F7A 0%, #5C7E9A 100%); /* Use new accents */
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 1em;
+  padding: 0.4em 1.3em;
+  margin-top: 0.7em;
+  box-shadow: 0 2px 8px #465F7A55; /* Use new accent */
+  pointer-events: auto;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.btn-accent:hover {
+  background: linear-gradient(90deg, #5C7E9A 0%, #465F7A 100%); /* Use new accents */
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.netflix-movie-card .card-img-container {
+  height: 340px;
+  border-radius: 20px 20px 0 0;
+  box-shadow: none;
+}
+
+.netflix-movie-card .card-img-top {
+  border-radius: 20px 20px 0 0;
+  box-shadow: none;
+}
+
+.netflix-movie-card .movie-img-placeholder {
+  border-radius: 20px 20px 0 0;
+}
+
+.movie-card {
+  background: linear-gradient(135deg, #19376d 60%, var(--accent-main) 100%);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 #00c6fb55, 0 2px 16px 0 #0a2342;
+  border: 2px solid var(--accent-main);
+  overflow: hidden;
+  width: 100%;
+  max-width: 320px;
+  min-width: 220px;
+  margin: 0 auto;
+  transition: transform 0.2s, box-shadow 0.2s, border 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--accent-light);
+}
+.movie-card:hover {
+  transform: scale(1.06) translateY(-6px);
+  box-shadow: 0 12px 40px 0 var(--accent-main), 0 4px 32px 0 var(--accent-light);
+  border: 2.5px solid var(--accent-light);
+}
+
+.card-img-container {
+  height: 320px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background: #222;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+}
+
+.card-img-top {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 2px 16px 0 #0a2342;
+  transition: transform 0.2s;
+}
+
+.movie-card:hover .card-img-top {
+  transform: scale(1.04);
+}
+
+.movie-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: #fff;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #a4508b 0%, #5f0a87 100%);
+  border-radius: 20px 20px 0 0;
+}
+
+.card-body {
+  padding: 1.5rem 1.2rem 1.7rem 1.2rem;
+  width: 100%;
+  text-align: center;
+  background: transparent;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-light);
+  margin-bottom: 0.5rem;
+}
+
+.card-text {
+  font-size: 1rem;
+  color: var(--accent-main);
+  margin-bottom: 1rem;
+}
+
+.btn-outline-primary {
+  border: 2px solid var(--accent-light);
+  color: var(--accent-light);
+  background: transparent;
+  border-radius: 20px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-outline-primary:hover {
+  background: linear-gradient(90deg, var(--accent-main) 0%, var(--accent-light) 100%);
+  color: #fff;
+  border: 2px solid var(--accent-main);
+}
+
+/* Chat Sidebar Cosmic Style - clarity improvements */
+#floating-chat-card {
+  background: linear-gradient(90deg, #19376d 0%, var(--accent-main) 100%);
+  color: var(--accent-light);
+  box-shadow: 0 2px 16px 0 var(--accent-main);
+  border: none;
+}
+#floating-chat-card:hover {
+  box-shadow: 0 4px 32px 0 var(--accent-light);
+}
+#chat-modal-overlay {
+  background: rgba(10, 35, 66, 0.60) !important;
+  /* less opacity for clarity */
+}
+.chat-app-container {
+  background: linear-gradient(120deg, #274690 0%, var(--accent-main) 100%);
+  box-shadow: 0 4px 32px 0 #0a2342;
+  opacity: 0.98;
+}
+
+footer {
+  margin-top: 50px;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+.modal-content {
+  background-color: rgba(10, 20, 30, 0.98) !important; /* Dark background for modal content */
+  color: #E0E6ED !important; /* Light text color */
+  border: 1px solid rgba(70, 95, 122, 0.5) !important; /* Subtle border */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 4px 12px rgba(26, 46, 68, 0.4) !important; /* Enhanced shadow */
+  border-radius: 10px;
+}
+
+.modal-header {
+  border-bottom: 1px solid rgba(70, 95, 122, 0.4) !important; /* Subtle header border */
+}
+
+.modal-title {
+  color: #BFD7EA !important; /* Lighter blue for title */
+}
+
+.modal-body {
+  color: #E0E6ED !important; /* Ensure body text is light */
+}
+
+.modal-footer {
+  border-top: 1px solid rgba(70, 95, 122, 0.4) !important; /* Subtle footer border */
+}
+
+.modal-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%); /* Ensure close button is visible on dark background */
+  opacity: 0.7;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.modal-header .btn-close:hover {
+  opacity: 1;
+}
+
+/* Alert Message Styling */
+.alert {
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.alert-success {
+  background-color: rgba(40, 167, 69, 0.2) !important; /* Greenish background */
+  color: #28a745 !important; /* Green text */
+  border-color: rgba(40, 167, 69, 0.4) !important; /* Green border */
+}
+
+.alert-danger {
+  background-color: rgba(220, 53, 69, 0.2) !important; /* Reddish background */
+  color: #dc3545 !important; /* Red text */
+  border-color: rgba(220, 53, 69, 0.4) !important; /* Red border */
+}
+
+.alert-info {
+  background-color: rgba(23, 162, 184, 0.2) !important; /* Cyan background */
+  color: #17a2b8 !important; /* Cyan text */
+  border-color: rgba(23, 162, 184, 0.4) !important; /* Cyan border */
+}
+
+.alert-warning {
+  background-color: rgba(255, 193, 7, 0.2) !important; /* Yellowish background */
+  color: #ffc107 !important; /* Yellow text */
+  border-color: rgba(255, 193, 7, 0.4) !important; /* Yellow border */
+}
+
+.navbar {
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* General polish for clarity */
+body.light-mode .card, body.light-mode .movie-card {
+  background: rgba(255,255,255,0.95) !important;
+  color: #222;
+}
+.card-title, .movie-card .card-title {
+  color: var(--accent-light);
+}
+body.light-mode .card-title, body.light-mode .movie-card .card-title {
+  color: var(--accent-main);
+}
+.card-text, .movie-card .card-text {
+  color: var(--accent-main);
+}
+body.light-mode .card-text, body.light-mode .movie-card .card-text {
+  color: #576ca8;
+}
+
+body.dark-mode #chat-modal-overlay {
+  background: rgba(10, 35, 66, 0.98) !important;
+}
+body.dark-mode .chat-app-container {
+  background: #10182a !important;
+  color: #e0e6ed !important;
+  box-shadow: 0 4px 32px 0 #0a2342;
+}
+body.dark-mode .chat-sidebar {
+  background: #181f2f !important;
+  border-right: 1px solid #222b44 !important;
+}
+body.dark-mode .sidebar-header,
+body.dark-mode .chat-main-header {
+  background: #181f2f !important;
+  color: #e0e6ed !important;
+  border-bottom: 1px solid #222b44 !important;
+}
+body.dark-mode .sidebar-search .form-control,
+body.dark-mode .chat-input {
+  background: #222b44 !important;
+  color: #e0e6ed !important;
+  border: none !important;
+}
+body.dark-mode .chat-user-item {
+  background: transparent !important;
+  color: #e0e6ed !important;
+}
+body.dark-mode .chat-user-item.active, body.dark-mode .chat-user-item:hover {
+  background: #222b44 !important;
+}
+body.dark-mode .chat-messages-area {
+  background: #10182a !important;
+  color: #e0e6ed !important;
+}
+body.dark-mode .bubble {
+  background: #222b44 !important;
+  color: #e0e6ed !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+}
+body.dark-mode .bubble-green {
+  background: #00c6fb22 !important;
+  color: #00c6fb !important;
+}
+body.dark-mode .msg-time {
+  color: #8fd3f4 !important;
+}
+body.dark-mode .chat-input-bar {
+  background: #181f2f !important;
+  border-top: 1px solid #222b44 !important;
+}
+body.dark-mode .emoji-btn, body.dark-mode .mic-btn, body.dark-mode .send-btn {
+  color: #8fd3f4 !important;
+}
+body.dark-mode .emoji-btn:hover, body.dark-mode .mic-btn:hover, body.dark-mode .send-btn:hover {
+  color: #00c6fb !important;
+}
+body.dark-mode .emoji-picker {
+  background: #222b44 !important;
+  border: 1px solid #8fd3f4 !important;
+}
+body.dark-mode .emoji-picker .emoji {
+  color: #8fd3f4 !important;
+}
+body.dark-mode .show-previous a {
+  color: #00c6fb !important;
+}
+
+/* Text colors for dark mode */
+body.dark-mode .card-title,
+body.dark-mode .card-text,
+body.dark-mode .text-muted {
+  color: #e0e6ed !important;
+}
+
+body.dark-mode .text-muted {
+  color: #8fd3f4 !important;
+}
+
+/* Button styles for dark mode */
+body.dark-mode .btn-outline-primary {
+  border-color: var(--accent-main);
+  color: var(--accent-main);
+}
+
+body.dark-mode .btn-outline-primary:hover {
+  background-color: var(--accent-main);
+  color: #fff;
+}
+
+/* --- Force Movie Card to 2:3 Poster Aspect Ratio and Perfect Fit --- */
+.card.movie-card, .movie-card.netflix-movie-card {
+  width: 220px;
+  min-width: 220px;
+  max-width: 220px;
+  height: 330px;
+  min-height: 330px;
+  max-height: 330px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 32px rgba(0,0,0,0.18), 0 1.5px 8px rgba(52,152,219,0.07);
+  background: #181818;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  margin: 0 auto;
+}
+.card-img-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 330px;
+  max-height: 330px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+.card-img-top {
+  width: 100%;
+  height: 100%;
+  min-height: 330px;
+  max-height: 330px;
+  object-fit: cover;
+  border-radius: 0;
+  position: absolute;
+  top: 0; left: 0;
+  z-index: 1;
+}
+.movie-img-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 330px;
+  max-height: 330px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8em;
+  font-weight: 700;
+  border-radius: 18px;
+  background: #222;
+  color: #fff;
+  z-index: 1;
+}
+.movies-grid, #moviesList, .row#moviesList {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.2rem 2.2rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.col-md-6.col-lg-4.mb-4.movie-item {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 0;
+  margin: 0;
+  width: 220px;
+  min-width: 220px;
+  max-width: 220px;
+  height: 330px;
+  min-height: 330px;
+  max-height: 330px;
+}
+
+/* Improve spacing around main content */
+main.container {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+/* Refine card appearance for the dark theme */
+.card {
+  background: rgba(10, 20, 30, 0.95) !important; /* Ensure dark background */
+  color: #E0E6ED !important; /* Ensure light text */
+  border: 1px solid rgba(70, 95, 122, 0.3) !important; /* Subtle border with accent */
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2), 0 1px 8px rgba(26, 46, 68, 0.3) !important; /* Refined shadows */
+}
+
+/* Ensure card titles and text are visible within cards */
+.card-title {
+    color: #BFD7EA !important; /* Lighter blue for contrast */
+}
+
+.card-text {
+    color: #E0E6ED !important; /* Light text color */
+}
+
+/* Button Refinements */
+.btn {
+  border-radius: 8px; /* Slightly less rounded corners for a more professional look */
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #465F7A 0%, #5C7E9A 100%);
+  border: none;
+  box-shadow: 0 2px 10px rgba(70, 95, 122, 0.4); /* Softer shadow */
+}
+
+.btn-primary:hover {
+  background: linear-gradient(90deg, #5C7E9A 0%, #465F7A 100%);
+  transform: translateY(-1px); /* Subtle hover effect */
+  box-shadow: 0 4px 15px rgba(70, 95, 122, 0.6); /* More pronounced hover shadow */
+}
+
+.btn-outline-light {
+    border-color: #BFD7EA !important;
+    color: #BFD7EA !important;
+}
+
+.btn-outline-light:hover {
+    background-color: #BFD7EA !important;
+    color: #10182a !important; /* Dark text on hover */
+    border-color: #BFD7EA !important;
+}
+
+/* Form Element Refinements */
+.form-control, select.form-select {
+  background-color: rgba(10, 20, 30, 0.8) !important; /* Darker background */
+  color: #E0E6ED !important; /* Light text color */
+  border: 1px solid rgba(70, 95, 122, 0.5) !important; /* Subtle border */
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control::placeholder { /* Style for placeholder text */
+  color: #BFD7EA80 !important; /* Lighter blue with some transparency */
+}
+
+.form-control:focus, select.form-select:focus {
+  background-color: rgba(10, 20, 30, 0.9) !important; /* Slightly lighter on focus */
+  color: #E0E6ED !important;
+  border-color: var(--accent-light) !important; /* Highlight with accent color */
+  box-shadow: 0 0 0 0.25rem rgba(70, 95, 122, 0.3) !important; /* Subtle glow */
+  outline: none;
+}
+
+/* Table Presentation Enhancements */
+.table {
+  --bs-table-bg: rgba(10, 20, 30, 0.9) !important; /* Table background */
+  --bs-table-color: #E0E6ED !important; /* Table text color */
+  --bs-table-border-color: rgba(70, 95, 122, 0.4) !important; /* Border color */
+  border: 1px solid var(--bs-table-border-color);
+  border-radius: 8px;
+  overflow: hidden; /* Ensures border radius applies to corners */
+}
+
+.table th {
+  color: #BFD7EA !important; /* Header text color */
+  border-bottom-width: 2px !important;
+}
+
+.table td {
+  vertical-align: middle; /* Center cell content */
+}
+
+/* Optional: Add subtle hover effect for table rows */
+.table tbody tr:hover {
+  background-color: rgba(70, 95, 122, 0.1) !important; /* Subtle background change on hover */
+}
+
+/* Movie and Series Detail Page Refinements */
+
+/* General styling for detail page containers */
+.detail-page-container {
+  max-width: 1000px; /* Limit width for better readability */
+  margin: 2rem auto; /* Center the container and add vertical space */
+  padding: 1.5rem;
+  background-color: rgba(10, 20, 30, 0.95); /* Match card/table background */
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2), 0 1px 8px rgba(26, 46, 68, 0.3);
+  color: #E0E6ED; /* Light text color */
+}
+
+/* Styling for main headings on detail pages */
+.detail-page-title {
+  color: #BFD7EA; /* Lighter blue for visibility */
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Styling for sections within detail pages (e.g., Synopsis, Cast) */
+.detail-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(70, 95, 122, 0.3); /* Subtle separator */
+}
+
+.detail-section h3 {
+  color: #BFD7EA; /* Lighter blue for section headings */
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.detail-section p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #E0E6ED; /* Ensure text is light */
+}
+
+/* Styling for metadata (e.g., duration, genre) */
+.metadata-item {
+  margin-bottom: 0.5rem;
+}
+
+.metadata-item strong {
+  color: #BFD7EA; /* Lighter blue for labels */
+  margin-right: 0.5rem;
+}
+
+/* Styling for lists (e.g., cast/crew) */
+.detail-list {
+  list-style: none; /* Remove default list style */
+  padding: 0;
+  margin: 0;
+}
+
+.detail-list li {
+  margin-bottom: 0.5rem;
+  padding-left: 1.5rem; /* Add some left padding */
+  position: relative; /* For potential bullet point */
+}
+
+.detail-list li::before {
+  content: '\2022'; /* Add a custom bullet point */
+  color: var(--accent-light); /* Color the bullet */
+  font-weight: bold;
+  display: inline-block;
+  width: 1em; /* Space for the bullet */
+  margin-left: -1em; /* Negative margin to pull it back */
+}
+
+/* Booking Page Refinements */
+
+/* Styling for the booking page container */
+.booking-container {
+  max-width: 900px; /* Adjust width as needed */
+  margin: 2rem auto; /* Center container */
+  padding: 1.5rem;
+  background-color: rgba(10, 20, 30, 0.95); /* Match theme background */
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2), 0 1px 8px rgba(26, 46, 68, 0.3);
+  color: #E0E6ED; /* Light text */
+}
+
+.booking-container h2 {
+    color: #BFD7EA; /* Lighter blue for heading */
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Seat Map Styling */
+#seatMapContainer {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(70, 95, 122, 0.3);
+  text-align: center; /* Center the seat map */
+}
+
+#seatMap {
+  display: inline-block; /* Allow centering */
+  margin-bottom: 1.5rem;
+}
+
+.seat-row {
+  display: flex;
+  justify-content: center; /* Center seats in each row */
+  margin-bottom: 5px; /* Space between rows */
+}
+
+.seat {
+  width: 30px; /* Adjust size */
+  height: 30px; /* Adjust size */
+  margin: 3px; /* Space between seats */
+  background-color: rgba(70, 95, 122, 0.3); /* Default available seat color */
+  border: 1px solid rgba(70, 95, 122, 0.5); /* Subtle border */
+  border-radius: 5px; /* Slight rounding */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8em;
+  color: #BFD7EA; /* Seat number color */
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.seat:hover:not(.booked):not(.selected) {
+  background-color: rgba(70, 95, 122, 0.5); /* Hover effect for available seats */
+  border-color: var(--accent-light);
+}
+
+.seat.selected {
+  background-color: var(--accent-main) !important; /* Selected seat color */
+  border-color: var(--accent-light) !important;
+  color: #fff !important;
+  font-weight: bold;
+}
+
+.seat.booked {
+  background-color: rgba(220, 53, 69, 0.4) !important; /* Booked seat color (muted red) */
+  border-color: rgba(220, 53, 69, 0.6) !important;
+  color: #E0E6ED80 !important; /* Muted text color for booked seats */
+  cursor: not-allowed;
+}
+
+.seat span {
+    pointer-events: none; /* Prevent clicking on the span inside seat */
+}
+
+/* Styling for Booking Summary and Button */
+#bookingSummary {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(70, 95, 122, 0.3);
+}
+
+#bookingSummary p {
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+  color: #E0E6ED; /* Ensure text is light */
+}
+
+#bookingSummary strong {
+  color: #BFD7EA; /* Lighter blue for labels */
+}
+
+#confirmBookingBtn {
+  margin-top: 1.5rem;
+  width: auto; /* Adjust button width */
+  padding: 0.75rem 2rem; /* Adjust padding */
+  font-size: 1.1rem;
+}
+
+/* Additional Page Refinements (Watchlist, Bookings, Profile, Auth, etc.)
+
+/* Generic container styling for various pages */
+.page-container {
+  max-width: 900px; /* Standardize container width */
+  margin: 2rem auto; /* Center and space */
+  padding: 1.5rem;
+  background-color: rgba(10, 20, 30, 0.95); /* Dark theme background */
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2), 0 1px 8px rgba(26, 46, 68, 0.3);
+  color: #E0E6ED; /* Light text */
+}
+
+.page-container h2, .page-container h3 {
+    color: #BFD7EA; /* Lighter blue headings */
+    text-align: center; /* Center headings */
+    margin-bottom: 1.5rem;
+}
+
+/* Watchlist Page Specifics */
+/* Assuming watchlist items are cards or similar structures - already covered by .card styles */
+
+/* Bookings Pages (My and All) Specifics */
+/* Tables are already handled by .table styles */
+/* Ensure spacing around tables is consistent */
+.bookings-table-container {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    overflow-x: auto; /* Add scroll for small screens */
+}
+
+/* Profile Page Specifics */
+.profile-info-item {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(70, 95, 122, 0.3); /* Separator for profile items */
+}
+
+.profile-info-item strong {
+    color: #BFD7EA; /* Label color */
+    display: inline-block; /* Align label */
+    min-width: 150px; /* Give labels a min width */
+}
+
+/* Auth Pages (Login, Register) Specifics */
+.auth-form-container {
+  max-width: 400px; /* Smaller width for auth forms */
+  margin: 3rem auto; /* Center and space */
+  padding: 2rem;
+  background-color: rgba(10, 20, 30, 0.95); /* Dark theme background */
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2), 0 1px 8px rgba(26, 46, 68, 0.3);
+  color: #E0E6ED; /* Light text */
+  text-align: center;
+}
+
+.auth-form-container h2 {
+    color: #BFD7EA; /* Heading color */
+    margin-bottom: 2rem;
+}
+
+.auth-form-container .form-label {
+    color: #E0E6ED; /* Label color */
+    text-align: left; /* Align labels left */
+    display: block; /* Make label a block element */
+    margin-bottom: 0.5rem;
+}
+
+.auth-form-container .form-control {
+    margin-bottom: 1.5rem;
+}
+
+/* Add Movie Page Specifics */
+/* Assumes form elements, buttons are covered by global styles */
+
+/* Trending & News Page Specifics */
+/* Assuming news items are cards or similar - covered by .card styles */
+
+/* Watch Party Page Specifics */
+/* Assuming watch party list uses cards or similar - covered by .card styles */
+/* Specific modal or chat styling is already handled or will be handled separately */
+
+/* Chat Window Styles */
+.chat-window {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 350px;
+    height: 500px;
+    background: var(--card-bg);
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+    display: none;
+    flex-direction: column;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.chat-header {
+    padding: 15px;
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header h5 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.close-chat {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.chat-users {
+    flex: 0 0 40%;
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.search-box {
+    padding: 10px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.users-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.chat-user {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.chat-user:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.chat-user.active {
+    background-color: rgba(108, 92, 231, 0.1);
+}
+
+.chat-user img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-info {
+    flex: 1;
+}
+
+.user-info h6 {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-left: 5px;
+}
+
+.status.online {
+    background-color: #2ecc71;
+}
+
+.status.offline {
+    background-color: #95a5a6;
+}
+
+.chat-messages {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.messages-container {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    max-width: 80%;
+    display: flex;
+    flex-direction: column;
+}
+
+.message.sent {
+    align-self: flex-end;
+}
+
+.message.received {
+    align-self: flex-start;
+}
+
+.message-content {
+    padding: 10px 15px;
+    border-radius: 15px;
+    background: var(--primary-color);
+    color: white;
+}
+
+.message.received .message-content {
+    background: #e9ecef;
+    color: var(--text-color);
+}
+
+.message-time {
+    font-size: 0.7rem;
+    color: #95a5a6;
+    margin-top: 5px;
+}
+
+.message-input {
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.message-input input {
+    flex: 1;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+    padding: 8px 15px;
+}
+
+.send-message {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.send-message:hover {
+    transform: scale(1.1);
+}
+
+/* Dark theme adjustments for chat */
+[data-theme="dark"] .chat-window {
+    background: var(--card-bg-dark);
+}
+
+[data-theme="dark"] .chat-user:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .chat-user.active {
+    background-color: rgba(108, 92, 231, 0.2);
+}
+
+[data-theme="dark"] .message.received .message-content {
+    background: #2d3436;
+    color: #dfe6e9;
+}
+
+[data-theme="dark"] .message-input {
+    border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .message-input input {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #dfe6e9;
+}

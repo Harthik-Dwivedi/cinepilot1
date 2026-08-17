@@ -1,0 +1,263 @@
+<%- include('partials/header') %>
+
+<div class="container mt-4">
+    <!-- Movie Recommendations Section -->
+    <section id="recommendations" class="mb-5">
+        <h2>Recommended for You</h2>
+        <div class="row" id="recommendations-container">
+            <!-- Recommendations will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Movie Comparison Section -->
+    <section id="comparison" class="mb-5">
+        <h2>Compare Movies</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <select class="form-select" id="movie1-select">
+                    <option value="">Select first movie</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <select class="form-select" id="movie2-select">
+                    <option value="">Select second movie</option>
+                </select>
+            </div>
+        </div>
+        <div class="row mt-4" id="comparison-results">
+            <!-- Comparison results will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Advanced Search Section -->
+    <section id="search" class="mb-5">
+        <h2>Advanced Search</h2>
+        <form id="search-form" class="mb-4">
+            <div class="row">
+                <div class="col-md-4">
+                    <input type="text" class="form-control" id="search-query" placeholder="Search movies...">
+                </div>
+                <div class="col-md-2">
+                    <select class="form-select" id="genre-filter">
+                        <option value="">All Genres</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <input type="text" class="form-control" id="director-filter" placeholder="Director">
+                </div>
+                <div class="col-md-2">
+                    <input type="number" class="form-control" id="year-filter" placeholder="Year">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">Search</button>
+                </div>
+            </div>
+        </form>
+        <div class="row" id="search-results">
+            <!-- Search results will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Movie Showtimes Calendar Section -->
+    <section id="calendar" class="mb-5">
+        <h2>Movie Showtimes Calendar</h2>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <input type="date" class="form-control" id="start-date">
+            </div>
+            <div class="col-md-6">
+                <input type="date" class="form-control" id="end-date">
+            </div>
+        </div>
+        <div id="calendar-container">
+            <!-- Calendar will be loaded here -->
+        </div>
+    </section>
+</div>
+
+<!-- Movie Trailer Modal -->
+<div class="modal fade" id="trailer-modal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Movie Trailer</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="trailer-container"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Load movie recommendations
+async function loadRecommendations() {
+    try {
+        const response = await fetch('/api/enhanced-movies/recommendations');
+        const recommendations = await response.json();
+        
+        const container = document.getElementById('recommendations-container');
+        container.innerHTML = recommendations.map(movie => `
+            <div class="col-md-3 mb-4">
+                <div class="card h-100">
+                    <img src="${movie.image_url}" class="card-img-top" alt="${movie.title}">
+                    <div class="card-body">
+                        <h5 class="card-title">${movie.title}</h5>
+                        <p class="card-text">${movie.description.substring(0, 100)}...</p>
+                        <button class="btn btn-primary" onclick="loadTrailer(${movie.movie_id})">Watch Trailer</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    } catch (error) {
+        console.error('Error loading recommendations:', error);
+    }
+}
+
+// Load movie comparison
+async function loadComparison(movie1Id, movie2Id) {
+    try {
+        const response = await fetch(`/api/enhanced-movies/compare/${movie1Id}/${movie2Id}`);
+        const comparison = await response.json();
+        
+        const container = document.getElementById('comparison-results');
+        container.innerHTML = `
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">${comparison.movie1.title}</h5>
+                        <p>Rating: ${comparison.movie1.avg_rating.toFixed(1)}</p>
+                        <p>Reviews: ${comparison.movie1.review_count}</p>
+                        <p>Genre: ${comparison.movie1.genre}</p>
+                        <p>Director: ${comparison.movie1.director}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">${comparison.movie2.title}</h5>
+                        <p>Rating: ${comparison.movie2.avg_rating.toFixed(1)}</p>
+                        <p>Reviews: ${comparison.movie2.review_count}</p>
+                        <p>Genre: ${comparison.movie2.genre}</p>
+                        <p>Director: ${comparison.movie2.director}</p>
+                    </div>
+                </div>
+            </div>
+        `;
+    } catch (error) {
+        console.error('Error loading comparison:', error);
+    }
+}
+
+// Load movie trailer
+async function loadTrailer(movieId) {
+    try {
+        const response = await fetch(`/api/enhanced-movies/trailer/${movieId}`);
+        const trailer = await response.json();
+        
+        const container = document.getElementById('trailer-container');
+        container.innerHTML = `
+            <div class="ratio ratio-16x9">
+                <iframe src="https://www.youtube.com/embed/${trailer.videoId}" 
+                        allowfullscreen></iframe>
+            </div>
+        `;
+        
+        new bootstrap.Modal(document.getElementById('trailer-modal')).show();
+    } catch (error) {
+        console.error('Error loading trailer:', error);
+    }
+}
+
+// Load showtimes calendar
+async function loadCalendar(startDate, endDate) {
+    try {
+        const response = await fetch(`/api/enhanced-movies/showtimes/calendar?startDate=${startDate}&endDate=${endDate}`);
+        const calendar = await response.json();
+        
+        const container = document.getElementById('calendar-container');
+        container.innerHTML = Object.entries(calendar).map(([date, showtimes]) => `
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h5 class="mb-0">${new Date(date).toLocaleDateString()}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        ${showtimes.map(showtime => `
+                            <div class="col-md-4 mb-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h6 class="card-title">${showtime.title}</h6>
+                                        <p class="card-text">
+                                            ${showtime.theater_name}<br>
+                                            ${new Date(showtime.show_time).toLocaleTimeString()}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    } catch (error) {
+        console.error('Error loading calendar:', error);
+    }
+}
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', () => {
+    loadRecommendations();
+    
+    // Set up event listeners
+    document.getElementById('search-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const query = document.getElementById('search-query').value;
+        const genre = document.getElementById('genre-filter').value;
+        const director = document.getElementById('director-filter').value;
+        const year = document.getElementById('year-filter').value;
+        
+        try {
+            const response = await fetch(`/api/enhanced-movies/search?query=${query}&genre=${genre}&director=${director}&year=${year}`);
+            const results = await response.json();
+            
+            const container = document.getElementById('search-results');
+            container.innerHTML = results.map(movie => `
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100">
+                        <img src="${movie.image_url}" class="card-img-top" alt="${movie.title}">
+                        <div class="card-body">
+                            <h5 class="card-title">${movie.title}</h5>
+                            <p class="card-text">${movie.description.substring(0, 100)}...</p>
+                            <button class="btn btn-primary" onclick="loadTrailer(${movie.movie_id})">Watch Trailer</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        } catch (error) {
+            console.error('Error searching movies:', error);
+        }
+    });
+    
+    // Set up calendar date change handlers
+    document.getElementById('start-date').addEventListener('change', () => {
+        const startDate = document.getElementById('start-date').value;
+        const endDate = document.getElementById('end-date').value;
+        if (startDate && endDate) {
+            loadCalendar(startDate, endDate);
+        }
+    });
+    
+    document.getElementById('end-date').addEventListener('change', () => {
+        const startDate = document.getElementById('start-date').value;
+        const endDate = document.getElementById('end-date').value;
+        if (startDate && endDate) {
+            loadCalendar(startDate, endDate);
+        }
+    });
+});
+</script>
+
+<%- include('partials/footer') %> 

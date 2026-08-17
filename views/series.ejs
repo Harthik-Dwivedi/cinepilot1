@@ -1,0 +1,95 @@
+<h1 class="mb-4">All Series</h1>
+
+<div class="row mb-4" style="display:none;">
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-body">
+        <form id="filterForm" class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label">Search</label>
+            <input type="text" name="q" class="form-control" value="<%= searchQuery || '' %>" placeholder="Search series...">
+          </div>
+          <!-- Add other relevant filters for series if needed later -->
+          <div class="col-md-12">
+            <button type="submit" class="btn btn-primary">Apply Filters</button>
+            <a href="/series" class="btn btn-secondary">Reset</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row" id="seriesList">
+  <% series.forEach(item => { %>
+    <div class="col-md-6 col-lg-4 mb-4 movie-item"> <!-- Reusing movie-item class for consistent card sizing/grid -->
+      <div class="card h-100 movie-card netflix-movie-card position-relative" style="width:220px;height:330px;min-width:220px;min-height:330px;max-width:220px;max-height:330px;overflow:hidden;">
+        <% if (item.image_url) { %>
+          <img src="<%= item.image_url %>" alt="<%= item.title %> poster" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;z-index:1;">
+          <div class="movie-gradient-overlay" style="position:absolute;left:0;right:0;bottom:0;top:0;background:linear-gradient(180deg,rgba(0,0,0,0.05)40%,rgba(0,0,0,0.85)100%);z-index:2;"></div>
+          <div class="movie-card-info" style="position:absolute;left:0;right:0;bottom:0;z-index:3;padding:22px 18px 18px 18px;color:#fff;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none;">
+            <h5 class="movie-title mb-1"><%= item.title %></h5>
+            <% if (item.genre) { %>
+              <span class="badge bg-primary movie-genre"><%= item.genre %></span>
+            <% } %>
+            <% if (item.imdb_rating) { %>
+              <span class="badge bg-warning text-dark ms-2"><i class="fas fa-star"></i> <%= item.imdb_rating %></span>
+            <% } %>
+            <% if (item.status) { %>
+              <span class="badge bg-secondary text-dark ms-2"><%= item.status %></span>
+            <% } %>
+            <% if (item.first_air_date) { %>
+                <span class="badge bg-info text-dark ms-2">First Air: <%= new Date(item.first_air_date).getFullYear() %></span>
+            <% } %>
+            <a href="/series/<%= item.series_id %>" class="btn btn-sm btn-accent mt-2" style="pointer-events:auto;">View Details</a>
+            <!-- Watchlist button placeholder -->
+            <button class="btn btn-sm mt-2 watchlist-series-btn <%= watchlistSeriesIds && watchlistSeriesIds.includes(item.series_id) ? 'btn-success' : 'btn-outline-warning' %>" data-series-id="<%= item.series_id %>" style="pointer-events:auto;">
+              <i class="far fa-bookmark"></i> <%= watchlistSeriesIds && watchlistSeriesIds.includes(item.series_id) ? 'Added to Watchlist' : 'Add to Watchlist' %>
+            </button>
+          </div>
+        <% } else { %>
+          <div class="movie-img-placeholder" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.8em;font-weight:700;border-radius:18px;background:#222;color:#fff;z-index:1;position:absolute;top:0;left:0;">
+            <span><%= item.title.charAt(0) %></span>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  <% }); %>
+</div>
+
+<script>
+document.querySelectorAll('.watchlist-series-btn').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    const seriesId = this.dataset.seriesId;
+    const isAdded = this.classList.contains('btn-success');
+    const url = isAdded ? '/watchlist/series/remove' : '/watchlist/series/add';
+    const method = 'POST'; // Both add and remove will use POST for consistency
+
+    fetch(url, {
+      method: method,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ seriesId })
+    }).then(res => res.json()).then(data => {
+      if (data.success) {
+        // Toggle button appearance and text
+        if (isAdded) {
+          this.classList.remove('btn-success');
+          this.classList.add('btn-outline-warning');
+          this.innerHTML = '<i class="far fa-bookmark"></i> Add to Watchlist';
+        } else {
+          this.classList.remove('btn-outline-warning');
+          this.classList.add('btn-success');
+          this.innerHTML = '<i class="fas fa-check"></i> Added to Watchlist';
+        }
+      } else {
+        // Handle error, maybe show a message
+        console.error('Failed to update watchlist:', data.message);
+      }
+    }).catch(error => {
+      console.error('Error fetching watchlist endpoint:', error);
+      // Handle fetch error
+    });
+  });
+});
+</script> 

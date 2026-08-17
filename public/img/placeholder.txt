@@ -1,0 +1,6 @@
+This directory should contain:
+
+1. https://wallpapers.com/images/featured/movie-9pvmdtvz4cb0xl37.jpg - A background image of a cinema for the hero section
+2. Any other movie poster images or graphics you want to use
+
+For the cinema-background.jpg, you can use any royalty-free image of a cinema/theater interior or exterior. 

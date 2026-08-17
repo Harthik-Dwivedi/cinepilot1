@@ -1,0 +1,88 @@
+<section class="hero-section mb-5">
+  <div class="hero-content text-center py-5">
+    <h1 class="display-4 mb-3">Welcome To CinePilot</h1>
+    <p class="lead mb-4">Book your favorite movies with ease and enjoy the show!</p>
+    <form class="homepage-search-bar d-flex justify-content-center align-items-center mx-auto mb-4" style="max-width:420px;">
+      <input type="text" class="form-control rounded-pill px-4 py-2" placeholder="Search for movies..." style="background:#181c20;color:#fff;border:none;box-shadow:0 2px 8px rgba(0,0,0,0.10);font-size:1.1em;">
+      <button type="submit" class="btn btn-dark rounded-pill ms-n5" style="margin-left:-48px;z-index:2;padding:8px 18px;">
+        <i class="fas fa-search"></i>
+      </button>
+    </form>
+    <a href="/movies" class="btn btn-primary btn-lg">Browse Movies</a>
+  </div>
+</section>
+
+<%- include('partials/chat_sidebar') %>
+
+<!-- Main Content: Featured Movies Full Width -->
+<section class="featured-movies-section mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="featured-movies-title mb-0">Featured Movies</h2>
+    <a href="/movies" class="btn btn-outline-primary">View All</a>
+  </div>
+  <div class="row" id="moviesList">
+    <% movies.forEach(movie => { %>
+      <div class="col-md-6 col-lg-4 mb-4 movie-item">
+        <div class="card h-100 movie-card netflix-movie-card position-relative" style="width:220px;height:330px;min-width:220px;min-height:330px;max-width:220px;max-height:330px;overflow:hidden;">
+          <% if (movie.image_url) { %>
+            <img src="<%= movie.image_url %>" alt="<%= movie.title %> poster" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;z-index:1;">
+            <div class="movie-gradient-overlay" style="position:absolute;left:0;right:0;bottom:0;top:0;background:linear-gradient(180deg,rgba(0,0,0,0.05)40%,rgba(0,0,0,0.85)100%);z-index:2;"></div>
+            <div class="movie-card-info" style="position:absolute;left:0;right:0;bottom:0;z-index:3;padding:22px 18px 18px 18px;color:#fff;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none;">
+              <h5 class="movie-title mb-1"><%= movie.title %></h5>
+              <% if (movie.genre) { %>
+                <span class="badge bg-primary movie-genre"><%= movie.genre %></span>
+              <% } %>
+              <% if (movie.imdb_rating) { %>
+                <span class="badge bg-warning text-dark ms-2"><i class="fas fa-star"></i> <%= movie.imdb_rating %></span>
+              <% } %>
+              <% if (movie.status === 'COMING_SOON') { %>
+                <span class="badge bg-warning text-dark ms-2">Coming Soon</span>
+              <% } %>
+              <a href="/movies/<%= movie.movie_id %>" class="btn btn-sm btn-accent mt-2" style="pointer-events:auto;">View Details</a>
+            </div>
+          <% } else { %>
+            <div class="movie-img-placeholder" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.8em;font-weight:700;border-radius:18px;background:#222;color:#fff;z-index:1;position:absolute;top:0;left:0;">
+              <span><%= movie.title.charAt(0) %></span>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+</section>
+
+<section class="featured-series-section mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="featured-series-title mb-0">Featured Series</h2>
+    <a href="/series" class="btn btn-outline-primary">View All</a>
+  </div>
+  <div class="row" id="seriesList">
+    <% series.forEach(item => { %>
+      <div class="col-md-6 col-lg-4 mb-4 movie-item">
+        <div class="card h-100 movie-card netflix-movie-card position-relative" style="width:220px;height:330px;min-width:220px;min-height:330px;max-width:220px;max-height:330px;overflow:hidden;">
+          <% if (item.image_url) { %>
+            <img src="<%= item.image_url %>" alt="<%= item.title %> poster" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;z-index:1;">
+            <div class="movie-gradient-overlay" style="position:absolute;left:0;right:0;bottom:0;top:0;background:linear-gradient(180deg,rgba(0,0,0,0.05)40%,rgba(0,0,0,0.85)100%);z-index:2;"></div>
+            <div class="movie-card-info" style="position:absolute;left:0;right:0;bottom:0;z-index:3;padding:22px 18px 18px 18px;color:#fff;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none;">
+              <h5 class="movie-title mb-1"><%= item.title %></h5>
+              <% if (item.genre) { %>
+                <span class="badge bg-primary movie-genre"><%= item.genre %></span>
+              <% } %>
+              <% if (item.imdb_rating) { %>
+                <span class="badge bg-warning text-dark ms-2"><i class="fas fa-star"></i> <%= item.imdb_rating %></span>
+              <% } %>
+              <% if (item.status) { %>
+                <span class="badge bg-secondary text-dark ms-2"><%= item.status %></span>
+              <% } %>
+              <a href="/series/<%= item.series_id %>" class="btn btn-sm btn-accent mt-2" style="pointer-events:auto;">View Details</a>
+            </div>
+          <% } else { %>
+            <div class="movie-img-placeholder" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.8em;font-weight:700;border-radius:18px;background:#222;color:#fff;z-index:1;position:absolute;top:0;left:0;">
+              <span><%= item.title.charAt(0) %></span>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+</section>

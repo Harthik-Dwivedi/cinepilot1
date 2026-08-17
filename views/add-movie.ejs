@@ -1,0 +1,229 @@
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow">
+      <div class="card-body p-5">
+        <h2 class="mb-4 text-center">Add New Item</h2>
+        <% if (error) { %>
+          <div class="alert alert-danger"><%= error %></div>
+        <% } %>
+        
+        <form action="/add-item" method="POST" id="addItemForm">
+          <div class="mb-4 text-center">
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="itemType" id="itemTypeMovie" value="movie" checked>
+              <label class="form-check-label" for="itemTypeMovie">Movie</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="itemType" id="itemTypeSeries" value="series">
+              <label class="form-check-label" for="itemTypeSeries">Series</label>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" name="title" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Genres</label>
+            <div class="row">
+              <div class="col-md-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="genres[]" value="Action">
+                  <label class="form-check-label">Action</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="genres[]" value="Comedy">
+                  <label class="form-check-label">Comedy</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="genres[]" value="Drama">
+                  <label class="form-check-label">Drama</label>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="genres[]" value="Sci-Fi">
+                  <label class="form-check-label">Sci-Fi</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="genres[]" value="Horror">
+                  <label class="form-check-label">Horror</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="genres[]" value="Romance">
+                  <label class="form-check-label">Romance</label>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="genres[]" value="Thriller">
+                  <label class="form-check-label">Thriller</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="genres[]" value="Animation">
+                  <label class="form-check-label">Animation</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="genres[]" value="Documentary">
+                  <label class="form-check-label">Documentary</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="movieFields">
+            <div class="mb-3">
+              <label class="form-label">Release Date</label>
+              <input type="date" name="release_date" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Duration (minutes)</label>
+              <input type="number" name="duration_minutes" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Rating</label>
+              <select name="rating" class="form-select" required>
+                <option value="">Select Rating</option>
+                <option value="G">G</option>
+                <option value="PG">PG</option>
+                <option value="PG-13">PG-13</option>
+                <option value="R">R</option>
+                <option value="NC-17">NC-17</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Status</label>
+              <select name="status" class="form-select" required>
+                <option value="NOW_SHOWING">Now Showing</option>
+                <option value="COMING_SOON">Coming Soon</option>
+                <option value="ENDED">Ended</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="seriesFields" style="display: none;">
+             <div class="mb-3">
+              <label class="form-label">Start Date</label>
+              <input type="date" name="start_date" class="form-control">
+            </div>
+
+             <div class="mb-3">
+              <label class="form-label">End Date (Optional - leave blank if ongoing)</label>
+              <input type="date" name="end_date" class="form-control">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Number of Seasons</label>
+              <input type="number" name="num_seasons" class="form-control" min="1">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Number of Episodes</label>
+              <input type="number" name="num_episodes" class="form-control" min="1">
+            </div>
+             <div class="mb-3">
+              <label class="form-label">Status</label>
+              <select name="series_status" class="form-select">
+                <option value="ONGOING">Ongoing</option>
+                <option value="ENDED">Ended</option>
+                <option value="HIATUS">Hiatus</option>
+                <option value="NOT_YET_RELEASED">Not Yet Released</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Language</label>
+            <input type="text" name="language" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Subtitles</label>
+            <input type="text" name="subtitles" class="form-control" placeholder="e.g., English, Spanish, French">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" rows="3" required></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Image URL</label>
+            <input type="url" name="image_url" class="form-control" required>
+            <div class="form-text">Paste a direct link to an image (e.g., from IMDb, TMDb, or Imgur).</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Trailer URL</label>
+            <input type="url" name="trailer_url" class="form-control">
+            <div class="form-text">Paste a YouTube trailer URL.</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">IMDB Rating</label>
+            <input type="number" name="imdb_rating" class="form-control" step="0.1" min="0" max="10">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Rotten Tomatoes Rating</label>
+            <input type="number" name="rotten_tomatoes_rating" class="form-control" min="0" max="100">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Tags</label>
+            <input type="text" name="tags" class="form-control" placeholder="Enter tags separated by commas">
+            <div class="form-text">e.g., Award-Winning, Sci-Fi Thriller, Based on a Book</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="addItemBtn">Add Movie</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const itemTypeRadios = document.querySelectorAll('input[name="itemType"]');
+    const movieFields = document.getElementById('movieFields');
+    const seriesFields = document.getElementById('seriesFields');
+    const addItemBtn = document.getElementById('addItemBtn');
+    const addItemForm = document.getElementById('addItemForm');
+
+    function toggleFields() {
+      const selectedType = document.querySelector('input[name="itemType"]:checked').value;
+
+      if (selectedType === 'movie') {
+        movieFields.style.display = 'block';
+        seriesFields.style.display = 'none';
+        addItemBtn.textContent = 'Add Movie';
+        addItemForm.action = '/add-item';
+
+        movieFields.querySelectorAll('input, select').forEach(el => el.setAttribute('required', ''));
+        seriesFields.querySelectorAll('input, select').forEach(el => el.removeAttribute('required'));
+
+      } else if (selectedType === 'series') {
+        movieFields.style.display = 'none';
+        seriesFields.style.display = 'block';
+        addItemBtn.textContent = 'Add Series';
+        addItemForm.action = '/add-item';
+
+        seriesFields.querySelectorAll('input').forEach(el => {
+             if(el.name !== 'end_date') el.setAttribute('required', '');
+         });
+         seriesFields.querySelectorAll('select').forEach(el => el.setAttribute('required', ''));
+         movieFields.querySelectorAll('input, select').forEach(el => el.removeAttribute('required'));
+      }
+    }
+
+    itemTypeRadios.forEach(radio => {
+      radio.addEventListener('change', toggleFields);
+    });
+
+    toggleFields();
+  });
+</script>

@@ -1,0 +1,173 @@
+<h1 class="mb-4">My Bookings</h1>
+
+<% if (bookings.length === 0) { %>
+    <div class="alert alert-info">
+        <p>You don't have any bookings yet.</p>
+        <a href="/movies" class="btn btn-primary mt-2">Browse Movies</a>
+    </div>
+<% } else { %>
+    <div class="row">
+        <% bookings.forEach(booking => { %>
+            <div class="col-md-6 mb-4">
+                <div class="card booking-card h-100 d-flex flex-column" 
+                     data-booking-id="<%= booking.booking_id %>"
+                     data-movie-title="<%= booking.movie_title %>"
+                     data-theater-name="<%= booking.theater_name %>"
+                     data-show-date="<%= booking.show_date %>"
+                     data-show-time="<%= booking.show_time %>"
+                     data-number-of-seats="<%= booking.number_of_seats %>"
+                     data-booking-status="<%= booking.booking_status %>"
+                     data-movie-poster="<%= booking.movie_poster %>">
+                    <div class="row g-0 flex-grow-1">
+                        <div class="col-md-4 d-flex align-items-center justify-content-center bg-light rounded-start">
+                            <% if (booking.movie_poster) { %>
+                                <img src="<%= booking.movie_poster %>" class="img-fluid rounded-start" alt="<%= booking.movie_title %> Poster" style="max-height: 180px; object-fit: cover;">
+                            <% } else { %>
+                                <i class="fas fa-film fa-3x text-muted"></i>
+                            <% } %>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body d-flex flex-column h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h5 class="card-title mb-0"><%= booking.movie_title %></h5>
+                                    <span class="badge <%= 'bg-' + (booking.booking_status === 'CONFIRMED' ? 'success' : 'warning') %>">
+
+                                        <%= booking.booking_status %>
+                                    </span>
+                                </div>
+                                <h6 class="card-subtitle mb-2 text-muted"><%= booking.theater_name %></h6>
+                                
+                                <div class="row mb-2">
+                                    <div class="col-6">
+                                        <p class="card-text mb-0"><strong>Date:</strong> <%= new Date(booking.show_date).toLocaleDateString() %></p>
+                                    </div>
+                                    <div class="col-6">
+                                        <p class="card-text mb-0"><strong>Time:</strong> <%= booking.show_time %></p>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-6">
+                                        <p class="card-text mb-0"><strong>Seats:</strong> <%= booking.number_of_seats %></p>
+                                    </div>
+                                    <div class="col-6">
+                                        <p class="card-text mb-0"><strong>Total:</strong> $<%= Number(booking.total_amount).toFixed(2) %></p>
+                                    </div>
+                                </div>
+                                
+                                <small class="text-muted mt-auto">Booking ID: #<%= booking.booking_id %> | Booked On: <%= new Date(booking.created_at).toLocaleString() %></small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <button class="btn btn-sm btn-outline-primary print-ticket-btn" 
+                                    data-booking-id="<%= booking.booking_id %>"
+                                    data-movie-title="<%= booking.movie_title %>"
+                                    data-theater-name="<%= booking.theater_name %>"
+                                    data-show-date="<%= booking.show_date %>"
+                                    data-show-time="<%= booking.show_time %>"
+                                    data-number-of-seats="<%= booking.number_of_seats %>"
+                                    data-booking-status="<%= booking.booking_status %>"
+                                    data-movie-poster="<%= booking.movie_poster %>">
+                                <i class="fas fa-print me-1"></i> Print Ticket
+                            </button>
+                            <% if (new Date(booking.show_date) > new Date()) { %>
+                                <button class="btn btn-sm btn-outline-danger" disabled>
+                                    <i class="fas fa-times-circle me-1"></i> Cancel
+                                </button>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <% }); %>
+    </div>
+<% } %>
+
+<!-- Print Ticket Modal -->
+<div class="modal fade" id="printTicketModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Movie Ticket</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="printTicketContent">
+                <div class="ticket-container">
+                    <div class="ticket-header text-center mb-3">
+                        <h3>CinePilot</h3>
+                        <h4 id="ticketMovieTitle"></h4>
+                    </div>
+                    <div class="ticket-details">
+                         <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Theater:</strong> <span id="ticketTheater"></span></p>
+                                <p><strong>Date:</strong> <span id="ticketDate"></span></p>
+                                <p><strong>Time:</strong> <span id="ticketTime"></span></p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Seats:</strong> <span id="ticketSeats"></span></p>
+                                <p><strong>Booking ID:</strong> <span id="ticketBookingId"></span></p>
+                                <p><strong>Status:</strong> <span id="ticketStatus"></span></p>
+                            </div>
+                        </div>
+                        <div class="text-center my-3" id="ticketPosterContainer"></div> <%# Container for the poster %>
+
+                        <div class="ticket-barcode text-center mt-3">
+                            <i class="fas fa-barcode fa-3x"></i>
+                            <p class="mt-2">Please present this ticket at the theater entrance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="window.print()">
+                    <i class="fas fa-print me-1"></i> Print
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.print-ticket-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const booking = {
+                    movie_title: this.dataset.movieTitle,
+                    theater_name: this.dataset.theaterName,
+                    show_date: this.dataset.showDate,
+                    show_time: this.dataset.showTime,
+                    number_of_seats: this.dataset.numberOfSeats,
+                    booking_id: this.dataset.bookingId,
+                    booking_status: this.dataset.bookingStatus,
+                    movie_poster: this.dataset.moviePoster
+                };
+
+                document.getElementById('ticketMovieTitle').textContent = booking.movie_title;
+                document.getElementById('ticketTheater').textContent = booking.theater_name;
+                document.getElementById('ticketDate').textContent = new Date(booking.show_date).toLocaleDateString();
+                document.getElementById('ticketTime').textContent = booking.show_time;
+                document.getElementById('ticketSeats').textContent = booking.number_of_seats;
+                document.getElementById('ticketBookingId').textContent = '#' + booking.booking_id;
+                document.getElementById('ticketStatus').textContent = booking.booking_status;
+
+                // Update poster in modal if available
+                const ticketPosterContainer = document.getElementById('ticketPosterContainer');
+                ticketPosterContainer.innerHTML = ''; // Clear previous poster
+                if (booking.movie_poster) {
+                    const img = document.createElement('img');
+                    img.src = booking.movie_poster;
+                    img.alt = booking.movie_title + ' Poster';
+                    img.style.maxHeight = '150px';
+                    ticketPosterContainer.appendChild(img);
+                }
+
+                const ticketModal = new bootstrap.Modal(document.getElementById('printTicketModal'));
+                ticketModal.show();
+            });
+        });
+    });
+</script>

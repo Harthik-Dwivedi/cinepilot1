@@ -1,0 +1,92 @@
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-4">
+            <% if (series.image_url) { %>
+                <img src="<%= series.image_url %>" class="img-fluid rounded-3 shadow-lg" alt="<%= series.title %> Poster">
+            <% } else { %>
+                <div class="movie-img-placeholder" style="width:100%;height:auto;aspect-ratio: 2/3;display:flex;align-items:center;justify-content:center;font-size:3em;font-weight:700;border-radius:18px;background:#222;color:#fff;">
+                    <span><%= series.title.charAt(0) %></span>
+                </div>
+            <% } %>
+            
+            <div class="mt-3">
+                <!-- Placeholder for Watchlist button -->
+                <!-- <button class="btn btn-outline-secondary w-100"><i class="far fa-bookmark"></i> Add to Watchlist</button> -->
+                
+                <!-- Placeholder for Booking/Series-specific action (e.g., Track Episodes) -->
+                <!-- <button class="btn btn-accent w-100 mt-2"><i class="fas fa-ticket-alt"></i> Book Ticket</button> -->
+                 <% if (series.start_date) { %>
+                    <p><strong>Start Date:</strong> <%= new Date(series.start_date).toLocaleDateString() %></p>
+                <% } %>
+                 <% if (series.end_date) { %>
+                    <p><strong>End Date:</strong> <%= new Date(series.end_date).toLocaleDateString() %></p>
+                <% } %>
+                 <% if (series.num_seasons !== null) { %>
+                    <p><strong>Seasons:</strong> <%= series.num_seasons %></p>
+                <% } %>
+                 <% if (series.num_episodes !== null) { %>
+                    <p><strong>Episodes:</strong> <%= series.num_episodes %></p>
+                <% } %>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <h1><%= series.title %></h1>
+            <% if (series.rating) { %>
+                <p><strong>Rating:</strong> <%= series.rating %></p>
+            <% } %>
+            <% if (series.imdb_rating) { %>
+                <p><strong>IMDb:</strong> <i class="fas fa-star text-warning"></i> <%= series.imdb_rating %></p>
+            <% } %>
+             <% if (series.language) { %>
+                <p><strong>Language:</strong> <%= series.language.toUpperCase() %></p>
+            <% } %>
+             <% if (series.status) { %>
+                <p><strong>Status:</strong> <%= series.status %></p>
+            <% } %>
+            <hr>
+            <h4>Description</h4>
+            <p><%= series.description || 'No description available.' %></p>
+            
+            <!-- Placeholder for Genres -->
+            <% if (genres && genres.length > 0) { %>
+                <h5 class="mt-4">Genres</h5>
+                <% genres.forEach(genre => { %>
+                    <span class="badge bg-primary me-1"><%= genre %></span>
+                <% }); %>
+            <% } %>
+
+            <!-- Placeholder for Tags -->
+            <% if (tags && tags.length > 0) { %>
+                <h5 class="mt-4">Tags</h5>
+                <% tags.forEach(tag => { %>
+                    <span class="badge bg-secondary me-1"><%= tag %></span>
+                <% }); %>
+            <% } %>
+
+            <!-- Placeholder for Trailer -->
+            <% if (series.trailer_url) { %>
+                 <h5 class="mt-4">Trailer</h5>
+                 <div class="ratio ratio-16x9">
+                    <iframe src="<%= series.trailer_url %>" title="<%= series.title %> Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                 </div>
+            <% } %>
+
+            <!-- Placeholder for Cast -->
+             <% if (cast && cast.length > 0) { %>
+                <h5 class="mt-4">Cast</h5>
+                <!-- Render cast members here -->
+            <% } %>
+
+            <!-- Placeholder for Reviews Section -->
+            <h5 class="mt-4">Reviews</h5>
+            <!-- Include or adapt reviews partial here -->
+             <p>Reviews section coming soon.</p>
+
+            <!-- Placeholder for Similar Series -->
+             <% if (similarSeries && similarSeries.length > 0) { %>
+                <h5 class="mt-4">More Like This</h5>
+                 <!-- Include or adapt movie card grid for similar series -->
+            <% } %>
+        </div>
+    </div>
+</div> 
